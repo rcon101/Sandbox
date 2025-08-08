@@ -1,66 +1,70 @@
 package com.example.calculator;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import android.nfc.Tag;
 import android.os.Bundle;
+import android.text.Layout;
+import android.util.Log;
 import android.view.View;
 import android.widget.*;
 
-public class MainActivity extends AppCompatActivity {
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
 
-    EditText number1, number2;
-    Button btnAdd, btnSubtract, btnMultiply, btnDivide;
-    TextView resultView;
+import javax.net.ssl.HttpsURLConnection;
+
+public class MainActivity extends AppCompatActivity {
+    Button main_btn;
+    TextView result_view;
+    String mTag = this.getClass().toString();
+
+    String main_content = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        number1 = findViewById(R.id.number1);
-        number2 = findViewById(R.id.number2);
-        btnAdd = findViewById(R.id.btnAdd);
-        btnSubtract = findViewById(R.id.btnSubtract);
-        btnMultiply = findViewById(R.id.btnMultiply);
-        btnDivide = findViewById(R.id.btnDivide);
-        resultView = findViewById(R.id.resultView);
+        main_btn = findViewById(R.id.main_btn);
+        main_btn.setOnClickListener(view -> displayContent(main_content));
 
-        btnAdd.setOnClickListener(view -> calculate('+'));
-        btnSubtract.setOnClickListener(view -> calculate('-'));
-        btnMultiply.setOnClickListener(view -> calculate('*'));
-        btnDivide.setOnClickListener(view -> calculate('/'));
+        result_view = findViewById(R.id.result_view);
     }
 
-    private void calculate(char operator){
-        String input1 = number1.getText().toString();
-        String input2 = number2.getText().toString();
-        if (input1.isEmpty() || input2.isEmpty()) {
-            resultView.setText("Please enter both numbers.");
-            return;
+    private void displayContent(String s) {
+        try {
+            main_content = getUrlContent();
+        } catch (Exception e) {
+            Log.d(mTag, e.getLocalizedMessage() + "");
         }
+        result_view.setText(main_content);
+    }
 
-        double num1 = Double.parseDouble(input1);
-        double num2 = Double.parseDouble(input2);
-        double result = 0;
-
-        switch (operator) {
-            case '+':
-                result = num1 + num2;
-                break;
-            case '-':
-                result = num1 - num2;
-                break;
-            case '*':
-                result = num1 * num2;
-                break;
-            case '/':
-                if (num2 == 0) {
-                    resultView.setText("Cannot divide by zero.");
-                    return;
-                }
-                result = num1 / num2;
-                break;
+    private String getUrlContent() throws Exception {
+        URL url = new URL("https://www.google.com");
+        HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+        Log.d(mTag, "connection created");
+        conn.setRequestMethod("GET");
+        conn.setConnectTimeout(5000);
+        conn.setReadTimeout(5000);
+        Log.d(mTag, "setReadTimeout");
+        int responseCode = conn.getResponseCode();
+        Log.d(mTag, "response code: " + responseCode);
+        InputStream in = conn.getInputStream();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            sb.append(line).append("\n");
         }
+        reader.close();
+        conn.disconnect();
+        return sb.toString();
 
-        resultView.setText("Result: " + result);
     }
 }

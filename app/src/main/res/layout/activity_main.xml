@@ -1,77 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/mainLayout"
+    android:id="@+id/main_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
     android:gravity="center_horizontal">
 
-    <EditText
-        android:id="@+id/number1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enter first number"
-        android:inputType="numberDecimal"/>
-
-    <EditText
-        android:id="@+id/number2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enter second number"
-        android:inputType="numberDecimal"
-        android:layout_marginTop="8dp"/>
-
     <LinearLayout
+        android:id="@+id/inner_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
         android:gravity="center"
-        android:layout_marginTop="16dp">
+        android:orientation="horizontal">
 
         <Button
-            android:id="@+id/btnAdd"
-            android:text="+"
+            android:id="@+id/main_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"/>
+            android:layout_margin="8dp"
+            android:text="Click me" />
 
-        <Button
-            android:id="@+id/btnSubtract"
-            android:text="-"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"/>
-
-        <Button
-            android:id="@+id/btnMultiply"
-            android:text="×"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"/>
-
-        <Button
-            android:id="@+id/btnDivide"
-            android:text="÷"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"/>
     </LinearLayout>
 
     <TextView
-        android:id="@+id/resultView"
+        android:id="@+id/result_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Result: "
         android:textSize="18sp"
         android:layout_marginTop="24dp"/>
 
-    <TextView
-        android:id="@+id/testView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="testView: "
-        android:textSize="18sp"
-        android:layout_marginTop="24dp"/>
 </LinearLayout>
